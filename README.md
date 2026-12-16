@@ -4,7 +4,7 @@
 ![Display](https://img.shields.io/badge/Display-1.28%22%20GC9A01%20240x240-ff69b4?style=flat-square)
 ![Storage](https://img.shields.io/badge/FS-LittleFS-orange?style=flat-square)
 ![Material](https://img.shields.io/badge/Enclosure-PETG%203D%20Printed-lightgrey?style=flat-square)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
 > *A Christmas gift built with both heart and engineering discipline.*  
 > A lightweight (~31–33 g) wearable smart hairclip featuring a **240×240 circular IPS display**, wireless media management via an embedded **SoftAP Web App**, and **in-browser photo, GIF, and video-to-MJPEG conversion**—powered by an **ESP32-C3 SuperMini** and a **300mAh Li-Po** cell.
@@ -168,3 +168,6 @@ const char* AP_PASS = "YOUR_AP_PASSWORD"; // Minimum 8 characters
 
 **Chu Xuân Hồng**  
 Merry Christmas! 
+## License
+
+Distributed under the [MIT License](LICENSE). See `LICENSE` for more information.

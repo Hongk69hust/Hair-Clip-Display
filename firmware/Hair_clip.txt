@@ -52,7 +52,7 @@ stability and safety, especially since this is a gift for the one I love. Merry 
 #define TFT_BLK   10
 #define BTN_PIN   9    // Built-in BOOT button
 #define LED_PIN   8    // Onboard LED (active LOW)
-const char* AP_SSID = "Hairclip";
+const char* AP_SSID = "YOUR_AP_PASSWORD";
 const char* AP_PASS = "YOUR_AP_PASSWORD";
 const char* TMP_UPLOAD_PATH = "/.tmp_up";
 constexpr uint32_t ESD_REFRESH_MS       = 60000UL;  // Refresh the screen orientation register every 60 seconds
