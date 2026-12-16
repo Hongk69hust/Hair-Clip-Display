@@ -1,0 +1,14 @@
+# FreeCAD backup files
+*.FCBak
+*.FCStd[0-9]*
+
+# Build & IDE artifacts
+build/
+.pio/
+.vscode/
+*.tmp
+
+# OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
