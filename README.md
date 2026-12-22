@@ -57,7 +57,8 @@ In Chinese internet slang, **1314** (*yī sān yī sì* / 一生一世) sounds l
 | **MCU** | ESP32-C3 SuperMini | Onboard Power LED removed to save ~2 mA |
 | **Display** | 1.28" Round IPS TFT (`GC9A01`) | 240×240 resolution, SPI interface, `44×36 mm` PCB |
 | **Battery** | 3.7V `300mAh` Li-Po (`602030`) | With built-in PCM protection circuit |
-| **Charger & Switch** | Compact Li-Po charger + slide switch | Charge current matched (`≤ 300mA`), hard power cut-off |
+| **Charger & Protection** | `HW-107` (TP4056 + DW01A/8205A, Micro-USB) | Replace `R3` (`122` / `1.2 kΩ`) with `4.7–6.8 kΩ` (`~175–255 mA` charge current) |
+| **Power Switch** | Mini slide switch | Wired on `OUT+` for hard power cut-off (turn OFF while charging) |
 | **Enclosure** | Custom 3D-printed PETG shell | `~8.7 g` (`Cliplid.stl` + `Clipbox.stl`), `8.5 cm` hairclip |
 
 ### Pinout (`ESP32-C3 SuperMini` → `GC9A01`)
@@ -92,7 +93,7 @@ Measured on a single `300mAh` Li-Po cell:
 - **100% Brightness (with Power LED):** `~5.5 hours` continuous playback
 - **50% Brightness (Power LED removed):** `~8–9 hours` (static `.jpg` / slideshow) or `~5.5–6.5 hours` (continuous `.mjpeg`)
 
-> **Safety Note:** Because this device is worn on the hair, always use a healthy Li-Po cell with an integrated protection circuit (PCM), insulate all solder joints/PCB backs facing the battery (e.g., Kapton tape), and keep charging current at `≤ 1C` (`150–250mA` recommended for `300mAh`).
+> **Safety Note:** Because this device is worn on the hair, always use a healthy Li-Po cell with an integrated protection circuit (PCM), connect the battery to `B+/B-` and the load (via slide switch) to `OUT+/OUT-` on the `HW-107` module, insulate all solder joints/PCB backs facing the battery (e.g., Kapton tape), and replace `R3` (`122`) with `4.7–6.8 kΩ` to limit charging current to `≤ 1C` (`~175–255 mA` for `300mAh`). Always switch power **OFF** before charging.
 
 ---
 
