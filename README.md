@@ -9,6 +9,10 @@
 > *A Christmas gift built with both heart and engineering discipline.*  
 > A lightweight (~31–33 g) wearable smart hairclip featuring a **240×240 circular IPS display**, wireless media management via an embedded **SoftAP Web App**, and **in-browser photo, GIF, and video-to-MJPEG conversion**—powered by an **ESP32-C3 SuperMini** and a **300mAh Li-Po** cell.
 
+| Front View (Active Display) | Back View (Hairclip & Enclosure) |
+| :---: | :---: |
+| <img src="docs/front.jpg" alt="Smart Hairclip Front View" width="260"/> | <img src="docs/back.jpg" alt="Smart Hairclip Back View" width="260"/> |
+
 ---
 
 ## Story Behind `192.168.13.14`
@@ -29,6 +33,12 @@ In Chinese internet slang, **1314** (*yī sān yī sì* / 一生一世) sounds l
   - Screen orientation (`0°`, `90°`, `180°`, `270°`) so it can be worn on either side of the head.
   - Playback mode: **Single Item** or **Slideshow** (`10s / 20s / 30s / 1m / 5m`).
   - Media library management (switch active item, delete files, real-time LittleFS capacity readout).
+
+### Screenshots
+
+| Wi-Fi AP Screen (`192.168.13.14`) | Web App — Settings & Upload | Web App — Library & Controls |
+| :---: | :---: | :---: |
+| <img src="docs/wifiap.jpg" alt="Wi-Fi AP Screen" width="220"/> | <img src="docs/web.jpg" alt="Web UI Settings and Upload" width="220"/> | <img src="docs/web2.jpg" alt="Web UI Library and Controls" width="220"/> |
 
 ### Engineering, Power & Stability
 - **Dynamic CPU Frequency Scaling:** Runs at `80 MHz` during static display/idle and scales up to `160 MHz` only for Wi-Fi or `.mjpeg` playback.
@@ -155,8 +165,12 @@ const char* AP_PASS = "YOUR_AP_PASSWORD"; // Minimum 8 characters
 ├── hardware/
 │   ├── cad/          # FreeCAD source files
 │   └── stl/          # Ready-to-print STL files
-├── docs/
-│   └── images/       # Photos & UI screenshots
+├── docs/             # Photos & UI screenshots
+│   ├── front.jpg
+│   ├── back.jpg
+│   ├── wifiap.jpg
+│   ├── web.jpg
+│   └── web2.jpg
 ├── .gitignore
 ├── LICENSE
 └── README.md
@@ -167,7 +181,8 @@ const char* AP_PASS = "YOUR_AP_PASSWORD"; // Minimum 8 characters
 ## Author
 
 **Chu Xuân Hồng**  
-Merry Christmas! 
+Merry Christmas!
+
 ## License
 
 Distributed under the [MIT License](LICENSE). See `LICENSE` for more information.
