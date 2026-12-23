@@ -122,7 +122,7 @@ Other supported formats:
 
 - Designed in **FreeCAD** (`~72 × 42 × 14–15 mm`, `1.2 mm` wall thickness, `0.7 mm` chamfered lid with countersunk M2/M2.5 screw holes).
 - Recommended print settings: **PETG**, `0.12–0.16 mm` layer height, face `Ø36 mm` display cutout down on the build plate (no supports needed).
-- Total printed shell mass: **`~8.7 g`**; full assembled hairclip weight: **`~31–33 g`**.
+- Total printed shell mass: **`~7.7 g`**; full assembled hairclip weight: **`~27–28 g`**.
 
 ---
 
