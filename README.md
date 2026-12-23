@@ -7,7 +7,7 @@
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
 > *A Christmas gift built with both heart and engineering discipline.*  
-> A lightweight (~31–33 g) wearable smart hairclip featuring a **240×240 circular IPS display**, wireless media management via an embedded **SoftAP Web App**, and **in-browser photo, GIF, and video-to-MJPEG conversion**—powered by an **ESP32-C3 SuperMini** and a **300mAh Li-Po** cell.
+> A lightweight (~27–28 g) wearable smart hairclip featuring a **240×240 circular IPS display**, wireless media management via an embedded **SoftAP Web App**, and **in-browser photo, GIF, and video-to-MJPEG conversion**—powered by an **ESP32-C3 SuperMini** and a **300mAh Li-Po** cell.
 
 | Front View (Active Display) | Back View (Hairclip & Enclosure) |
 | :---: | :---: |
