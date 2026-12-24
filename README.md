@@ -58,25 +58,31 @@ In Chinese internet slang, **1314** (*yī sān yī sì* / 一生一世) sounds l
 | **Display** | 1.28" Round IPS TFT (`GC9A01`) | 240×240 resolution, SPI interface, `44×36 mm` PCB |
 | **Battery** | 3.7V `300mAh` Li-Po (`602030`) | With built-in PCM protection circuit |
 | **Charger & Protection** | `HW-107` (TP4056 + DW01A/8205A, Micro-USB) | Replace `R3` (`122` / `1.2 kΩ`) with `4.7–6.8 kΩ` (`~175–255 mA` charge current) |
-| **Power Switch** | Mini slide switch | Wired on `OUT+` for hard power cut-off (turn OFF while charging) |
+| **Power Switch** | Mini slide switch | Wired on `OUT+` → `5V` for hard power cut-off (turn OFF while charging) |
+| **Control Button** | Tactile push switch (4-pin, `6×6 mm`) | External push button wired between `GPIO 9` and `GND` (mirrors onboard `BOOT`) |
 | **Enclosure** | Custom 3D-printed PETG shell | `~8.7 g` (`Cliplid.stl` + `Clipbox.stl`), `8.5 cm` hairclip |
 
-### Pinout (`ESP32-C3 SuperMini` → `GC9A01`)
+### Pinout (`ESP32-C3 SuperMini` → `GC9A01` & Peripherals)
 
-| Signal | ESP32-C3 Pin | Description |
-| :--- | :---: | :--- |
-| `TFT_SCK` | `GPIO 4` | SPI Clock (`40 MHz`) |
-| `TFT_MOSI` | `GPIO 6` | SPI MOSI |
-| `TFT_RST` | `GPIO 3` | Reset |
-| `TFT_DC` | `GPIO 5` | Data / Command |
-| `TFT_CS` | `GPIO 7` | Chip Select |
-| `TFT_BLK` | `GPIO 10` | Backlight PWM (`5 kHz`, 8-bit) |
-| `BTN_PIN` | `GPIO 9` | Built-in `BOOT` button (`INPUT_PULLUP`) |
-| `LED_PIN` | `GPIO 8` | Onboard status LED (active `LOW`, ON in Wi-Fi mode) |
+| Signal | ESP32-C3 Pin | Connected To | Description |
+| :--- | :---: | :---: | :--- |
+| `VCC` | `3.3V` | `GC9A01 VCC` | 3.3V display power |
+| `GND` | `G` (`GND`) | `GC9A01 GND`, `HW-107 OUT-`, Button | Common ground |
+| `VIN` | `5V` | `HW-107 OUT+` (via slide switch) | Battery power input through power switch |
+| `TFT_SCK` | `GPIO 4` | `GC9A01 SCL` | SPI Clock (`40 MHz`) |
+| `TFT_MOSI` | `GPIO 6` | `GC9A01 SDA` | SPI MOSI |
+| `TFT_RST` | `GPIO 3` | `GC9A01 RES` | Reset |
+| `TFT_DC` | `GPIO 5` | `GC9A01 DC` | Data / Command |
+| `TFT_CS` | `GPIO 7` | `GC9A01 CS` | Chip Select |
+| `TFT_BLK` | `GPIO 10` | `GC9A01 BLK` | Backlight PWM (`5 kHz`, 8-bit) |
+| `BTN_PIN` | `GPIO 9` | External Push Switch (to `GND`) | External control button (`INPUT_PULLUP`, parallel to `BOOT`) |
+| `LED_PIN` | `GPIO 8` | Onboard LED | Status LED (active `LOW`, ON in Wi-Fi mode) |
 
 ---
 
 ## Controls
+
+All physical button actions use the external **Control Button** wired to `GPIO 9` (which replaces having to reach the internal `BOOT` button inside the enclosure):
 
 | Input | Current State | Action |
 | :--- | :--- | :--- |
@@ -148,11 +154,11 @@ const char* AP_PASS = "YOUR_AP_PASSWORD"; // Minimum 8 characters
 - **Partition Scheme:** Choose a scheme with generous **LittleFS / SPIFFS** space (e.g., `Default 4MB with spiffs` or `Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)` — pick the one maximizing filesystem storage for your media clips).
 
 ### 4. First-Time Usage
-1. Flash the firmware to the ESP32-C3 SuperMini.
-2. Hold the **BOOT** button (`GPIO 9`) for `1.2s` until the Wi-Fi screen appears.
+1. Flash the firmware to the ESP32-C3 SuperMini and slide the power switch **ON**.
+2. Hold the external **Control Button** (`GPIO 9`) for `1.2s` until the Wi-Fi screen appears.
 3. Connect your phone to Wi-Fi **`Hairclip`**.
 4. Open **`http://192.168.13.14`** in your mobile browser.
-5. Crop/encode your photo, GIF, or video, click **Save to Clip**, then tap **Show on Clip**.
+5. Crop/encode your photo, GIF, or video, click **Save to Clip**, then tap **Show on Clip** (or short-press the Control Button).
 
 ---
 
